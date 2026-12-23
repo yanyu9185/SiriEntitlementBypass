@@ -13,9 +13,10 @@ jobs:
           mkdir -p $THEOS/sdks
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           ln -s "$SDK" "$THEOS/sdks/$(basename "$SDK")"
+          brew install ldid
       - name: Make
         run: make
       - uses: actions/upload-artifact@v4
         with:
           name: SiriEntitlementBypass
-          path: obj/SiriEntitlementBypass.dylib
+          path: .theos/obj/debug/SiriEntitlementBypass.dylib
