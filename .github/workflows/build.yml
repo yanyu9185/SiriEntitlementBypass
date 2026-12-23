@@ -1,0 +1,21 @@
+name: Build SiriBypass
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Theos
+        run: |
+          export THEOS=$HOME/theos
+          git clone --recursive https://github.com/theos/theos.git $THEOS
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+          mkdir -p $THEOS/sdks
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          ln -s "$SDK" "$THEOS/sdks/$(basename "$SDK")"
+      - name: Make
+        run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SiriEntitlementBypass
+          path: obj/SiriEntitlementBypass.dylib
